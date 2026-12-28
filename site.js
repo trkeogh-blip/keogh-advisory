@@ -10,7 +10,5 @@
     const was = a.getAttribute('href');
     a.href = 'tel:' + [...parts].reverse().join('');
     setTimeout(() => a.setAttribute('href', was), 500);
-    if (matchMedia('(hover:hover) and (pointer:fine)').matches)
-      a.closest('.acts').querySelector('.call-note').innerHTML = 'Calling works best from a phone. On a computer, please <a href="mailto:tim@keoghadvisory.com">email tim@keoghadvisory.com</a>.';
   }));
 }
