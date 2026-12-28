@@ -1,779 +1,181 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Keogh Advisory Group, LLC</title>
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --navy:      #1B2E4B;
-      --navy-dark: #131f33;
-      --gold:      #C9A84C;
-      --gold-lt:   #dfc078;
-      --off-white: #F4F6F9;
-      --warm-gray: #E8EAF0;
-      --text:      #1C1C1C;
-      --muted:     #5A5F6B;
-      --rule:      rgba(201,168,76,0.35);
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-      font-weight: 400;
-      color: var(--text);
-      background: var(--off-white);
-      font-size: 16px;
-      line-height: 1.75;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    h1, h2, h3, h4, h5 {
-      font-family: Georgia, 'Times New Roman', serif;
-    }
-
-    /* ── NAV ───────────────────────────────────────────── */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 48px;
-      height: 64px;
-      background: rgba(27,46,75,0.98);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid rgba(201,168,76,0.2);
-    }
-
-    .nav-brand {
-      font-family: Georgia, serif;
-      font-size: 14px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #fff;
-      text-decoration: none;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 32px;
-      list-style: none;
-    }
-
-    .nav-links a {
-      font-size: 10px;
-      font-weight: 400;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.6);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover { color: var(--gold-lt); }
-
-    .nav-toggle {
-      display: none;
-      flex-direction: column;
-      gap: 5px;
-      cursor: pointer;
-      background: none;
-      border: none;
-      padding: 4px;
-    }
-
-    .nav-toggle span {
-      display: block;
-      width: 22px;
-      height: 1px;
-      background: rgba(255,255,255,0.6);
-    }
-
-    /* ── HERO ──────────────────────────────────────────── */
-    #hero {
-      min-height: 100svh;
-      background: var(--navy);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 120px 48px 80px;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    #hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse 70% 50% at 50% 60%, rgba(201,168,76,0.07) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    .hero-rule {
-      width: 48px;
-      height: 1px;
-      background: var(--gold);
-      margin: 0 auto 32px;
-      opacity: 0;
-      animation: fadeUp 0.8s 0.2s forwards;
-    }
-
-    .hero-wordmark {
-      font-family: Georgia, serif;
-      font-weight: 400;
-      font-size: clamp(28px, 4.5vw, 48px);
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: #fff;
-      line-height: 1.1;
-      opacity: 0;
-      animation: fadeUp 0.9s 0.35s forwards;
-    }
-
-    .hero-llc {
-      font-family: Georgia, serif;
-      font-style: italic;
-      font-size: 13px;
-      letter-spacing: 0.2em;
-      color: var(--gold);
-      margin-top: 10px;
-      opacity: 0;
-      animation: fadeUp 0.9s 0.5s forwards;
-    }
-
-    .hero-divider {
-      width: 1px;
-      height: 36px;
-      background: var(--rule);
-      margin: 24px auto;
-      opacity: 0;
-      animation: fadeUp 0.9s 0.65s forwards;
-    }
-
-    .hero-tagline {
-      font-family: Georgia, serif;
-      font-size: clamp(14px, 2vw, 18px);
-      color: rgba(255,255,255,0.8);
-      letter-spacing: 0.05em;
-      max-width: 760px;
-      line-height: 1.6;
-      opacity: 0;
-      animation: fadeUp 0.9s 0.8s forwards;
-    }
-
-    .hero-sub {
-      max-width: 600px;
-      font-size: 14px;
-      color: rgba(255,255,255,0.45);
-      margin-top: 20px;
-      line-height: 1.8;
-      opacity: 0;
-      animation: fadeUp 0.9s 0.95s forwards;
-    }
-
-    .hero-pillars {
-      display: flex;
-      margin-top: 40px;
-      border: 1px solid rgba(201,168,76,0.3);
-      opacity: 0;
-      animation: fadeUp 0.9s 1.05s forwards;
-    }
-
-    .hero-pillar {
-      padding: 10px 28px;
-      font-size: 9px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--gold);
-      border-right: 1px solid rgba(201,168,76,0.3);
-    }
-
-    .hero-pillar:last-child { border-right: none; }
-
-    .hero-cta {
-      margin-top: 32px;
-      display: inline-block;
-      padding: 13px 36px;
-      border: 1px solid var(--gold);
-      color: var(--gold-lt);
-      font-size: 10px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      text-decoration: none;
-      transition: background 0.25s, color 0.25s;
-      opacity: 0;
-      animation: fadeUp 0.9s 1.2s forwards;
-    }
-
-    .hero-cta:hover { background: var(--gold); color: var(--navy); }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(16px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    /* ── SHARED ────────────────────────────────────────── */
-    section { padding: 96px 48px; }
-
-    .section-label {
-      font-size: 9px;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 16px;
-    }
-
-    .section-heading {
-      font-family: Georgia, serif;
-      font-size: clamp(24px, 3vw, 36px);
-      font-weight: 400;
-      line-height: 1.2;
-      color: var(--navy);
-      margin-bottom: 14px;
-    }
-
-    .section-rule {
-      width: 36px;
-      height: 1px;
-      background: var(--gold);
-      margin-bottom: 36px;
-    }
-
-    .inner { max-width: 960px; margin: 0 auto; }
-
-    /* ── SERVICES ──────────────────────────────────────── */
-    #services { background: var(--warm-gray); }
-
-    .services-intro {
-      font-size: 15px;
-      color: var(--muted);
-      max-width: 680px;
-      line-height: 1.85;
-      margin-bottom: 52px;
-    }
-
-    .service-block {
-      border-left: 2px solid var(--gold);
-      padding: 36px 40px;
-      background: var(--off-white);
-      margin-bottom: 3px;
-      transition: background 0.2s;
-    }
-
-    .service-block:hover { background: #fff; }
-
-    .service-block:last-child { margin-bottom: 0; }
-
-    .service-number {
-      font-size: 10px;
-      letter-spacing: 0.2em;
-      color: var(--gold);
-      margin-bottom: 10px;
-    }
-
-    .service-title {
-      font-family: Georgia, serif;
-      font-size: 20px;
-      font-weight: 400;
-      color: var(--navy);
-      margin-bottom: 14px;
-      line-height: 1.2;
-    }
-
-    .service-body {
-      font-size: 14px;
-      color: var(--muted);
-      line-height: 1.85;
-      margin-bottom: 16px;
-    }
-
-    .service-detail {
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.8;
-      padding-left: 16px;
-      border-left: 1px solid var(--rule);
-      font-style: italic;
-    }
-
-    /* ── ABOUT ─────────────────────────────────────────── */
-    #about { background: var(--off-white); }
-
-    .about-inner {
-      display: grid;
-      grid-template-columns: 1fr 2fr;
-      gap: 80px;
-      align-items: start;
-    }
-
-    .about-left { position: sticky; top: 96px; }
-
-    .about-body p {
-      font-size: 15px;
-      color: #3a3835;
-      line-height: 1.9;
-      margin-bottom: 22px;
-    }
-
-    .about-body p:last-child { margin-bottom: 0; }
-
-    .about-distinction {
-      margin-top: 32px;
-      padding: 28px 32px;
-      border-left: 2px solid var(--gold);
-      background: var(--warm-gray);
-    }
-
-    .about-distinction p {
-      font-family: Georgia, serif;
-      font-size: 17px;
-      font-style: italic;
-      color: var(--navy);
-      line-height: 1.55;
-      margin-bottom: 14px !important;
-    }
-
-    .about-distinction p:last-child { margin-bottom: 0 !important; }
-
-    .about-closing {
-      margin-top: 32px;
-      padding-top: 24px;
-      border-top: 1px solid var(--rule);
-      font-family: Georgia, serif;
-      font-size: 16px;
-      font-style: italic;
-      color: var(--navy);
-    }
-
-    /* ── EXPERIENCE ────────────────────────────────────── */
-    #experience { background: var(--navy); }
-
-    #experience .section-heading { color: #fff; }
-
-    .exp-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 40px;
-      margin-top: 52px;
-    }
-
-    .exp-group-title {
-      font-size: 9px;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 18px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid rgba(201,168,76,0.25);
-    }
-
-    .exp-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 13px;
-    }
-
-    .exp-list li {
-      font-size: 13.5px;
-      color: rgba(255,255,255,0.62);
-      line-height: 1.7;
-      padding-left: 14px;
-      position: relative;
-    }
-
-    .exp-list li::before {
-      content: '—';
-      position: absolute;
-      left: 0;
-      color: var(--gold);
-      font-size: 10px;
-      top: 2px;
-    }
-
-    /* ── SPECIAL SITUATIONS ────────────────────────────── */
-    #special { background: var(--warm-gray); }
-
-    .special-inner {
-      display: grid;
-      grid-template-columns: 1fr 2fr;
-      gap: 80px;
-      align-items: start;
-    }
-
-    .special-left { position: sticky; top: 96px; }
-
-    .special-body p {
-      font-size: 15px;
-      color: #3a3835;
-      line-height: 1.9;
-      margin-bottom: 22px;
-    }
-
-    .special-body p:last-child { margin-bottom: 0; }
-
-    .special-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 36px;
-      padding-top: 28px;
-      border-top: 1px solid var(--rule);
-    }
-
-    .special-tag {
-      font-size: 9px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--gold);
-      border: 1px solid rgba(201,168,76,0.35);
-      padding: 6px 14px;
-    }
-
-    /* ── CONTACT ───────────────────────────────────────── */
-    #contact {
-      background: var(--navy-dark);
-      border-top: 1px solid rgba(201,168,76,0.2);
-      text-align: center;
-    }
-
-    #contact .section-heading { color: #fff; }
-    #contact .section-rule { margin: 0 auto 36px; }
-
-    .contact-inner { max-width: 580px; margin: 0 auto; }
-
-    .contact-intro {
-      font-size: 14px;
-      color: rgba(255,255,255,0.52);
-      line-height: 1.85;
-      margin-bottom: 44px;
-    }
-
-    .contact-block {
-      border: 1px solid rgba(201,168,76,0.25);
-      padding: 40px 48px;
-      margin-bottom: 36px;
-    }
-
-    .contact-name {
-      font-family: Georgia, serif;
-      font-size: 22px;
-      color: #fff;
-      letter-spacing: 0.04em;
-      margin-bottom: 6px;
-    }
-
-    .contact-firm {
-      font-size: 10px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 20px;
-    }
-
-    .contact-location {
-      font-size: 12px;
-      color: rgba(255,255,255,0.32);
-      letter-spacing: 0.1em;
-      margin-bottom: 28px;
-    }
-
-    .contact-email {
-      display: inline-block;
-      padding: 12px 32px;
-      border: 1px solid var(--gold);
-      color: var(--gold-lt);
-      font-size: 10px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      text-decoration: none;
-      transition: background 0.22s, color 0.22s;
-    }
-
-    .contact-email:hover { background: var(--gold); color: var(--navy); }
-
-    .contact-note {
-      font-size: 11px;
-      color: rgba(255,255,255,0.25);
-      line-height: 1.7;
-    }
-
-    /* ── FOOTER ────────────────────────────────────────── */
-    footer {
-      background: var(--navy);
-      border-top: 1px solid rgba(201,168,76,0.1);
-      padding: 28px 48px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .footer-copy {
-      font-size: 11px;
-      color: rgba(255,255,255,0.2);
-      letter-spacing: 0.06em;
-    }
-
-    .footer-disclaimer {
-      font-size: 10px;
-      color: rgba(255,255,255,0.16);
-      max-width: 480px;
-      text-align: right;
-      line-height: 1.6;
-    }
-
-    /* ── RESPONSIVE ────────────────────────────────────── */
-    @media (max-width: 768px) {
-      nav { padding: 0 24px; }
-
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 64px; left: 0; right: 0;
-        background: var(--navy);
-        flex-direction: column;
-        gap: 0;
-        border-top: 1px solid rgba(201,168,76,0.18);
-      }
-
-      .nav-links.open { display: flex; }
-
-      .nav-links li a {
-        display: block;
-        padding: 16px 24px;
-        border-bottom: 1px solid rgba(255,255,255,0.05);
-      }
-
-      .nav-toggle { display: flex; }
-
-      section { padding: 72px 24px; }
-      #hero { padding: 100px 24px 72px; }
-
-      .hero-pillars { flex-wrap: wrap; }
-      .hero-pillar {
-        border-right: none;
-        border-bottom: 1px solid rgba(201,168,76,0.25);
-        flex: 1 1 100%;
-        text-align: center;
-      }
-      .hero-pillar:last-child { border-bottom: none; }
-
-      .about-inner,
-      .special-inner { grid-template-columns: 1fr; gap: 40px; }
-
-      .about-left,
-      .special-left { position: static; }
-
-      .exp-grid { grid-template-columns: 1fr; gap: 36px; }
-
-      .contact-block { padding: 32px 24px; }
-
-      footer { flex-direction: column; align-items: flex-start; padding: 24px; }
-      .footer-disclaimer { text-align: left; }
-
-      .service-block { padding: 28px 24px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<title>Tim Keogh, New England Business Advisor | Keogh Advisory Group</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tim Keogh is a Massachusetts-based operator and business advisor. He works with New England business owners on sales growth, operations and modernization.">
+<link rel="canonical" href="https://keoghadvisory.com/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Tim Keogh | Keogh Advisory Group">
+<meta property="og:description" content="Operator and advisor to New England businesses: sales growth, operations and modernization.">
+<meta property="og:url" content="https://keoghadvisory.com/">
+<meta property="og:image" content="https://keoghadvisory.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Keogh Advisory Group, LLC","url":"https://keoghadvisory.com/","image":"https://keoghadvisory.com/og.png","email":"tim@keoghadvisory.com","address":{"@type":"PostalAddress","addressLocality":"Mattapoisett","addressRegion":"MA","addressCountry":"US"},"areaServed":["Massachusetts","Rhode Island","Connecticut","New Hampshire","Vermont","Maine"],"founder":{"@type":"Person","name":"Timothy Keogh","jobTitle":"Founder and Principal"},"knowsAbout":["Sales growth","Fractional COO services","Business modernization","Facility development"]}</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{color-scheme:light;--navy:#1B2E4B;--navy-dark:#131f33;--gold:#C9A84C;--gold-lt:#dfc078;--gold-dk:#80651a;--off-white:#F4F6F9;--warm-gray:#E8EAF0;--text:#1C1C1C;--muted:#4b515e;--rule:rgba(201,168,76,.45)}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{font-family:Arial,Helvetica,sans-serif;color:var(--text);background:var(--off-white);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:400}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 48px;height:64px;background:var(--navy);border-bottom:1px solid rgba(201,168,76,.2)}
+.nav-brand{font-family:Georgia,serif;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:#fff;text-decoration:none}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.85);text-decoration:none}
+.nav-links a:hover{color:var(--gold-lt)}
+.nav-toggle{display:none;background:none;border:0;color:#fff;font:14px Arial,sans-serif;letter-spacing:.08em;min-height:44px;padding:0 4px;cursor:pointer}
+#hero{min-height:88svh;background:var(--navy) radial-gradient(ellipse 70% 50% at 50% 60%,rgba(201,168,76,.07),transparent 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:120px 48px 80px;text-align:center}
+.hero-rule{width:48px;height:1px;background:var(--gold);margin-bottom:32px}
+.hero-wordmark{font-size:clamp(28px,4.5vw,48px);letter-spacing:.18em;text-transform:uppercase;color:#fff;line-height:1.15}
+.hero-name{font-family:Georgia,serif;font-style:italic;font-size:18px;color:var(--gold-lt);margin-top:14px}
+.hero-divider{width:1px;height:36px;background:var(--rule);margin:26px auto}
+.hero-tagline{font-family:Georgia,serif;font-size:clamp(20px,2.4vw,26px);color:#fff;max-width:720px;line-height:1.45}
+.hero-sub{max-width:620px;font-size:17px;color:rgba(255,255,255,.8);margin-top:18px}
+.acts{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:36px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:170px;padding:12px 32px;border:1px solid var(--gold);color:var(--gold-lt);background:none;font:14px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;cursor:pointer}
+.btn:hover,.btn.solid{background:var(--gold);color:var(--navy-dark)}.btn.solid:hover{background:var(--gold-lt)}
+.call-note{width:100%;font-size:15px;color:rgba(255,255,255,.85)}.call-note:empty{display:none}.call-note a{color:#fff}
+section{padding:88px 48px}
+.inner{max-width:960px;margin:0 auto}
+.section-label{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-dk);margin-bottom:14px}
+.section-heading{font-size:clamp(26px,3vw,36px);line-height:1.2;color:var(--navy);margin-bottom:14px}
+.section-rule{width:36px;height:1px;background:var(--gold);margin-bottom:34px}
+#services{background:var(--warm-gray)}
+.intro{font-size:17px;color:var(--muted);max-width:680px;margin-bottom:44px}
+.focus{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.service-block{padding:34px 36px;background:var(--off-white)}
+.service-title{font-size:21px;color:var(--navy);margin-bottom:10px;line-height:1.25}
+.service-body{color:var(--muted)}
+.about-inner{display:grid;grid-template-columns:1fr 2fr;gap:80px;align-items:start}
+.about-body p{font-size:17px;color:#33373f;margin-bottom:20px}
+.about-body .pull{font-family:Georgia,serif;font-size:21px;font-style:italic;color:var(--navy);line-height:1.5;margin:32px 0 0;padding-top:26px;border-top:1px solid var(--rule)}
+#experience{background:var(--navy)}
+#experience .section-heading{color:#fff}#experience .section-label,#contact .section-label{color:var(--gold)}
+.exp-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px 56px;margin-top:44px}
+.exp-group-title{font-size:20px;color:var(--gold-lt);margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid rgba(201,168,76,.3)}
+.exp-list{list-style:none;display:flex;flex-direction:column;gap:12px}
+.exp-list li{color:rgba(255,255,255,.84);line-height:1.6;padding-left:20px;position:relative}
+.exp-list li::before{content:'—';position:absolute;left:0;color:var(--gold);font-size:12px;top:2px}
+#contact{background:var(--navy-dark);text-align:center}
+#contact .section-heading{color:#fff}#contact .section-rule{margin:0 auto 30px}
+.contact-inner{max-width:640px;margin:0 auto}
+.contact-intro{font-size:17px;color:rgba(255,255,255,.82)}
+.contact-inner .acts{margin:30px 0 0}.contact-email{margin-top:22px;font-size:17px}.contact-email a{color:var(--gold-lt)}
+.contact-place{color:rgba(255,255,255,.75);font-size:15px;margin-top:34px}
+footer{background:var(--navy);border-top:1px solid rgba(201,168,76,.15);padding:30px 48px}
+footer p{max-width:960px;margin:0 auto 6px;font-size:13px;color:rgba(255,255,255,.7);line-height:1.6}
+@media(max-width:768px){
+nav{padding:0 24px}.nav-toggle{display:block}
+.nav-links{display:none;position:absolute;top:64px;left:0;right:0;background:var(--navy);flex-direction:column;gap:0;border-top:1px solid rgba(201,168,76,.18)}
+.nav-links.open{display:flex}.nav-links a{display:block;padding:16px 24px;border-bottom:1px solid rgba(255,255,255,.08)}
+section{padding:64px 24px}#hero{padding:110px 24px 64px}.hero-wordmark{letter-spacing:.1em}
+.about-inner,.exp-grid,.focus{grid-template-columns:1fr}.about-inner{gap:8px}.exp-grid{gap:40px}
+.service-block{padding:26px 24px}footer{padding:26px 24px}}
+@media(max-width:480px){.acts .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
+<nav aria-label="Main">
+  <a class="nav-brand" href="#hero">Keogh Advisory Group</a>
+  <button class="nav-toggle" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+  <ul class="nav-links" id="links"><li><a href="#services">Focus</a></li><li><a href="#about">About</a></li><li><a href="#experience">Experience</a></li><li><a href="#contact">Contact</a></li></ul>
+</nav>
 
-  <!-- NAV -->
-  <nav>
-    <a href="#hero" class="nav-brand">Keogh Advisory Group</a>
-    <button class="nav-toggle" aria-label="Toggle menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">
-      <span></span><span></span><span></span>
-    </button>
-    <ul class="nav-links">
-      <li><a href="#services">Services</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#special">Fiduciary</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </nav>
+<section id="hero">
+  <div class="hero-rule"></div>
+  <h1 class="hero-wordmark">Keogh Advisory Group</h1>
+  <p class="hero-name">Tim Keogh, Founder and Principal</p>
+  <div class="hero-divider"></div>
+  <p class="hero-tagline">Operator and advisor to New England businesses</p>
+  <p class="hero-sub">Working with owners to grow sales, strengthen operations and modernize how their companies run.</p>
+  <div class="acts"><a class="btn solid" data-call href="#contact">Call</a><a class="btn" href="#contact">Contact</a><p class="call-note" role="status"></p></div>
+</section>
 
-  <!-- HERO -->
-  <section id="hero">
-    <div class="hero-rule"></div>
-    <div class="hero-wordmark">Keogh Advisory Group</div>
-    <div class="hero-llc">— LLC —</div>
-    <div class="hero-divider"></div>
-    <div class="hero-tagline">Strategic Advisory &nbsp;·&nbsp; Operational Leadership &nbsp;·&nbsp; Fiduciary Services &nbsp;·&nbsp; Asset Management</div>
-    <div class="hero-sub">
-      A Massachusetts-based firm providing senior operational leadership,<br>
-      independent fiduciary oversight, and advisory services to operators,<br>
-      lenders, investors, counsel, and stakeholders navigating complexity and transition.
-    </div>
-    <div class="hero-pillars">
-      <div class="hero-pillar">Operator</div>
-      <div class="hero-pillar">Executive</div>
-      <div class="hero-pillar">Fiduciary</div>
-    </div>
-    <a href="#contact" class="hero-cta">Get in Touch</a>
-  </section>
+<section id="services"><div class="inner">
+  <p class="section-label">Focus</p>
+  <h2 class="section-heading">Areas of Work</h2>
+  <div class="section-rule"></div>
+  <p class="intro">Fractional, project and advisory work for established companies. The scope depends on what the business needs.</p>
+  <div class="focus">
+    <div class="service-block"><h3 class="service-title">Sales and Growth</h3><p class="service-body">Websites and online visibility, handling of inquiries and quotes, new sales channels, pricing and margins.</p></div>
+    <div class="service-block"><h3 class="service-title">Operations Leadership</h3><p class="service-body">Fractional or interim COO support, planning and budgets, team accountability and vendor relationships.</p></div>
+    <div class="service-block"><h3 class="service-title">Modernization</h3><p class="service-body">Reporting, business software, automation and practical uses of AI that save time and improve decisions.</p></div>
+    <div class="service-block"><h3 class="service-title">Capital and Projects</h3><p class="service-body">Financing preparation, facility development, permitting, and commercial and waterfront projects.</p></div>
+  </div>
+</div></section>
 
-  <!-- SERVICES -->
-  <section id="services">
-    <div class="inner">
-      <div class="section-label">Scope of Engagements</div>
-      <div class="section-heading">How We Engage</div>
-      <div class="section-rule"></div>
-      <p class="services-intro">Keogh Advisory Group accepts engagements where operational complexity, regulatory exposure, or stakeholder dynamics require experienced, independent leadership. The firm operates across three related service lines, each grounded in direct operating experience rather than advisory distance.</p>
+<section id="about"><div class="inner about-inner">
+  <div><p class="section-label">About</p><h2 class="section-heading">Tim Keogh</h2><div class="section-rule"></div></div>
+  <div class="about-body">
+    <p>Tim Keogh is an entrepreneur, executive and operator with more than two decades of experience building, financing and running companies.</p>
+    <p>His background spans public company leadership, multi-site retail and manufacturing, real estate and facility development, and marina and waterfront operations. Much of it has been in regulated, capital-intensive industries, including licensed cannabis.</p>
+    <p>Through Keogh Advisory Group, he works directly with owners and leadership teams across New England. He is based in Mattapoisett, Massachusetts.</p>
+    <p class="pull">He has run businesses, not just advised them.</p>
+  </div>
+</div></section>
 
-      <div class="service-block">
-        <div class="service-number">01</div>
-        <div class="service-title">Interim Executive &amp; Operational Advisory</div>
-        <div class="service-body">Interim CEO and COO engagements, operational assessments, and advisory support for regulated businesses navigating leadership transitions, performance challenges, or complex stakeholder environments. Available for project-based deployment or sustained interim roles.</div>
-        <div class="service-detail">Engagements may be structured on behalf of a lender, board, investor group, or directly with the operating company. All engagements are principal-led.</div>
-      </div>
+<section id="experience"><div class="inner">
+  <p class="section-label">Experience</p>
+  <h2 class="section-heading">Background and Credentials</h2>
+  <div class="exp-grid">
+    <div><h3 class="exp-group-title">Executive and Operating</h3><ul class="exp-list">
+      <li>President and Chief Executive Officer of a publicly traded company, responsible for capitalization, compliance, facility development and investor relations</li>
+      <li>Co-founder and President of a licensed cannabis company, with responsibility for cultivation, manufacturing, retail, capital planning and organizational leadership</li>
+      <li>Leadership of multi-site marina and waterfront operations, including service operations and seasonal staffing</li>
+    </ul></div>
+    <div><h3 class="exp-group-title">Growth, Systems and Strategy</h3><ul class="exp-list">
+      <li>Strategic consulting to operating companies</li>
+      <li>Sales, pricing and competitive market analysis</li>
+      <li>Development of reporting and automation tools for day-to-day management</li>
+    </ul></div>
+    <div><h3 class="exp-group-title">Capital and Development</h3><ul class="exp-list">
+      <li>Raised tens of millions of dollars in debt and equity financing in public and private markets</li>
+      <li>Facility development and construction from entitlement through certificate of occupancy</li>
+      <li>Lender relationships, covenant compliance and investor reporting</li>
+    </ul></div>
+    <div><h3 class="exp-group-title">Regulatory and Government</h3><ul class="exp-list">
+      <li>Licensing and compliance management across regulated industries</li>
+      <li>Direct work with municipal boards, licensing authorities and state agencies</li>
+      <li>Pre-Approved Court Appointee, Massachusetts Cannabis Control Commission (CAN156928)</li>
+    </ul></div>
+  </div>
+</div></section>
 
-      <div class="service-block">
-        <div class="service-number">02</div>
-        <div class="service-title">Asset Management for Licensed &amp; Previously Licensed Facilities</div>
-        <div class="service-body">Physical oversight, systems management, regulatory continuity, and government affairs for cannabis facilities that are vacant, transitioning ownership, or in disposition. This is not general property management. It requires direct familiarity with CCC license continuity, Host Community Agreements, provisional license renewals, and municipal relationships — and the ability to maintain those while keeping carrying costs minimized.</div>
-        <div class="service-detail">Keogh Advisory Group can serve as the operational point of contact for lenders or owners managing licensed assets through a transition period — preserving license value and regulatory standing while disposition or ownership transfer proceeds.</div>
-      </div>
+<section id="contact"><div class="contact-inner">
+  <p class="section-label">Contact</p>
+  <h2 class="section-heading">Start a Conversation</h2>
+  <div class="section-rule"></div>
+  <p class="contact-intro">Call or email to talk about your business and what you want to improve.</p>
+  <div class="acts"><a class="btn solid" data-call href="#contact">Call</a><a class="btn" href="mailto:tim@keoghadvisory.com">Email</a><p class="call-note" role="status"></p></div>
+  <p class="contact-email"><a href="mailto:tim@keoghadvisory.com">tim@keoghadvisory.com</a></p>
+  <p class="contact-place">Keogh Advisory Group, LLC<br>Mattapoisett, Massachusetts</p>
+</div></section>
 
-      <div class="service-block">
-        <div class="service-number">03</div>
-        <div class="service-title">Fiduciary &amp; Special Situations</div>
-        <div class="service-body">Independent fiduciary oversight, operational stabilization, regulatory compliance, stakeholder management, and asset preservation for businesses navigating complex transitions, lender-directed situations, or stakeholder-driven environments.</div>
-        <div class="service-detail">Engagements are evaluated on a matter-by-matter basis. Conflicts are assessed prior to any substantive engagement.</div>
-      </div>
+<footer>
+  <p>This website is for informational purposes only and does not constitute legal, financial, or professional advice. Engagement of Keogh Advisory Group is subject to conflicts review and execution of a formal engagement agreement.</p>
+  <p>© 2026 Keogh Advisory Group, LLC</p>
+</footer>
 
-    </div>
-  </section>
+<script>
+{
+  const menu = document.getElementById('menu'), links = document.getElementById('links');
+  const toggle = o => menu.setAttribute('aria-expanded', links.classList.toggle('open', o));
+  menu.addEventListener('click', () => toggle());
+  links.addEventListener('click', () => toggle(false));
 
-  <!-- ABOUT -->
-  <section id="about">
-    <div class="inner">
-      <div class="about-inner">
-        <div class="about-left">
-          <div class="section-label">About</div>
-          <div class="section-heading">Principal&#8209;Led.<br>Operationally<br>Grounded.</div>
-          <div class="section-rule"></div>
-        </div>
-        <div class="about-body">
-          <p>Keogh Advisory Group is a Massachusetts-based firm led by Timothy Keogh, an entrepreneur, CEO, and operator with more than two decades of experience in regulated and capital-intensive industries — including cannabis cultivation, manufacturing and retail operations, real estate development, marina and waterfront development, and marine operations.</p>
-          <p>Tim has built and led companies, raised capital in public and private markets, and managed complex stakeholder relationships with lenders, investors, regulators, and municipalities. His background includes licensed cannabis operations, CCC regulatory compliance, public company leadership, facility development, and marina and waterfront operations.</p>
-          <div class="about-distinction">
-            <p>He has run businesses — not just advised them.</p>
-            <p>Unlike many advisors and restructuring professionals, Tim's experience comes from direct responsibility for operations, capital formation, regulatory compliance, development, and stakeholder management.</p>
-          </div>
-          <div class="about-closing">Every engagement is principal-led. Tim Keogh is directly involved in every matter.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- EXPERIENCE -->
-  <section id="experience">
-    <div class="inner">
-      <div class="section-label">Representative Experience</div>
-      <div class="section-heading" style="color:#fff;">Background &amp; Credentials</div>
-      <div class="section-rule"></div>
-      <div class="exp-grid">
-
-        <div>
-          <div class="exp-group-title">Executive &amp; Operating</div>
-          <ul class="exp-list">
-            <li>President and Chief Executive Officer of a publicly traded company operating in a highly regulated industry — responsible for capitalization, regulatory compliance, facility development, optimization of building operations, stakeholder management, and investor relations</li>
-            <li>President and CEO of a licensed cannabis operator with responsibility for cultivation, manufacturing, retail operations, compliance, capital planning, and organizational leadership</li>
-            <li>Oversight of facility development and construction projects from entitlement through certificate of occupancy in regulated environments</li>
-            <li>Leadership of multi-site marine and waterfront operations including marina management, complex waterfront development, service operations, and seasonal staffing</li>
-            <li>Executive leadership in complex stakeholder situations involving operational transitions and business change</li>
-          </ul>
-        </div>
-
-        <div>
-          <div class="exp-group-title">Capital &amp; Financial</div>
-          <ul class="exp-list">
-            <li>Raised tens of millions of dollars in debt and equity financing across multiple entities and capital structures</li>
-            <li>Experience structuring and raising debt and equity capital in both public and private markets</li>
-            <li>Lender relationship management, covenant compliance, and investor reporting</li>
-            <li>Experience working with lenders, investors, landlords, and other stakeholders in transitional situations</li>
-            <li>Capital structure assessment and viability analysis in transitional situations</li>
-          </ul>
-        </div>
-
-        <div>
-          <div class="exp-group-title">Regulatory &amp; Compliance</div>
-          <ul class="exp-list">
-            <li>Cannabis licensing and regulatory compliance under the Massachusetts Cannabis Control Commission, including license continuity, Host Community Agreements, and provisional license renewals</li>
-            <li>Pre-Approved Court Appointee — Massachusetts Cannabis Control Commission (CAN156928)</li>
-            <li>Licensing and compliance management across multiple regulated industries and jurisdictions</li>
-            <li>Direct interface with municipal licensing authorities, state agencies, and regulatory bodies</li>
-            <li>Government affairs and agency relationship management</li>
-            <li>Compliance remediation and regulatory transition management</li>
-          </ul>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- SPECIAL SITUATIONS -->
-  <section id="special">
-    <div class="inner">
-      <div class="special-inner">
-        <div class="special-left">
-          <div class="section-label">Special Situations &amp; Fiduciary</div>
-          <div class="section-heading">Independent<br>Oversight for<br>Complex Matters</div>
-          <div class="section-rule"></div>
-        </div>
-        <div class="special-body">
-          <p>Keogh Advisory Group is available to serve as an independent fiduciary, interim executive, or operational advisor in situations requiring independent oversight, regulatory expertise, operational stabilization, or asset preservation.</p>
-          <p>This is not advisory distance. Tim Keogh has held direct executive responsibility across multiple regulated industries and complex stakeholder environments. That experience is what gets deployed in every engagement.</p>
-          <div class="special-tags">
-            <span class="special-tag">Independent Fiduciary</span>
-            <span class="special-tag">Interim Executive</span>
-            <span class="special-tag">Asset Preservation</span>
-            <span class="special-tag">Operational Stabilization</span>
-            <span class="special-tag">Lender Advisory</span>
-            <span class="special-tag">License Continuity</span>
-            <span class="special-tag">Regulatory Compliance</span>
-            <span class="special-tag">Stakeholder Alignment</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact">
-    <div class="contact-inner">
-      <div class="section-label">Contact</div>
-      <div class="section-rule"></div>
-      <div class="contact-intro">
-        Keogh Advisory Group accepts inquiries from attorneys, lenders, investors, boards, and businesses seeking independent operational leadership, interim executive services, fiduciary oversight, or asset management for licensed facilities. Engagements are evaluated individually. Conflicts are assessed prior to any substantive engagement.
-      </div>
-      <div class="contact-block">
-        <div class="contact-name">Timothy Keogh</div>
-        <div class="contact-firm">Keogh Advisory Group, LLC</div>
-        <div class="contact-location">Massachusetts</div>
-        <a href="mailto:tim@keoghadvisory.com" class="contact-email">tim@keoghadvisory.com</a>
-      </div>
-      <div class="contact-note">
-        This website is for informational purposes only and does not constitute legal, financial, or professional advice.<br>
-        Engagement of Keogh Advisory Group is subject to conflicts review and execution of a formal engagement agreement.
-      </div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer>
-    <div class="footer-copy">© 2026 Keogh Advisory Group, LLC &nbsp;·&nbsp; keoghadvisory.com</div>
-    <div class="footer-disclaimer">All engagements are subject to a formal engagement agreement. Massachusetts.</div>
-  </footer>
-
+  // The number is put together only when Call is pressed, so it is never shown on the page.
+  const parts = ['2550', '470', '508', '+1'];
+  document.querySelectorAll('[data-call]').forEach(a => a.addEventListener('click', () => {
+    a.href = 'tel:' + [...parts].reverse().join('');
+    setTimeout(() => a.setAttribute('href', '#contact'), 500);
+    if (matchMedia('(hover:hover) and (pointer:fine)').matches)
+      a.parentNode.querySelector('.call-note').innerHTML = 'Calling works best from a phone. On a computer, please <a href="mailto:tim@keoghadvisory.com">email tim@keoghadvisory.com</a>.';
+  }));
+}
+</script>
 </body>
 </html>
